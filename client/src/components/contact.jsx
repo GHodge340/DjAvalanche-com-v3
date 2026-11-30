@@ -1,88 +1,79 @@
+import React, { useState } from "react";
+import Button from "react-bootstrap/Button";
+import Spinner from "react-bootstrap/Spinner";
 
-import { useState } from "react";
-import Button from 'react-bootstrap/Button';
-import React from "react";
-import emailjs from "emailjs-com";
-//import axios from "axios";
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z0-9]{2,}$/i;
 
-
+const INITIAL_STATE = {
+  name: "",
+  email: "",
+  igname: "",
+  message: "",
+};
 
 export const Contact = (props) => {
-  const initialState = {
-    name: "",
-    email: "",
-    igname: "",
-  };
-
-  const [{ name, email, igname}, setState] = useState(initialState);
-  const [show, setShow] = useState(false);
-
-  const serviceID = "service_ippipce"
-  const templateID = "template_3mqfueh"
-  const public_key = "teP6eGO0Qzkrt3D4I"
-
-
+  const [form, setForm] = useState(INITIAL_STATE);
+  // "idle" | "sending" | "success" | "error"
+  const [status, setStatus] = useState("idle");
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [apiError, setApiError] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setState((prevState) => ({ ...prevState, [name]: value }));
+    setForm((prev) => ({ ...prev, [name]: value }));
+    setFieldErrors((prev) => (prev[name] ? { ...prev, [name]: "" } : prev));
   };
 
-  const clearState = () => setState(initialState);
+  const validate = () => {
+    const errors = {};
+    if (form.name.trim() === "") errors.name = "Please enter your name.";
+    if (form.email.trim() === "") errors.email = "Please enter your email.";
+    else if (!EMAIL_RE.test(form.email.trim())) errors.email = "Please enter a valid email address.";
+    if (form.igname.trim() === "") errors.igname = "Please enter your Instagram handle.";
+    if (form.message.trim() === "") errors.message = "Please tell us about your event.";
+    return errors;
+  };
 
-  const Showmessage = () => {
-    if (show === false) {
-      return (
-        <></>
-      )
-    } else if (show === true) {
-      return (
-        <>
-          <div className="text-center">
-            <h1>Thank You!<br />Your Message Has Been Sent!</h1>
-          </div>
-        </>
-      )
-    }
-  }
-
-  //Enter Axios Info here...
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log(`name: ${name}\nemail: ${email}\nigname: ${igname}`);
-    const pass_message = `Name: ${name}\nEmail: ${email}\nIgName: ${igname}`;
+    const errors = validate();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setStatus("error");
+      return;
+    }
 
-      //Email JS
-      emailjs.sendForm(serviceID, templateID, e.target) //, userID
-      .then((response) => {
-        console.log('Email sent successfully:', response);
-        console.log(response.text)
-        setShow(true);
-        Showmessage();
-        clearState();
-      })
-      .catch((error) => {
-        console.error('Failed to send email:', error);
-        console.log(error.text)
+    setStatus("sending");
+    setApiError("");
+
+    try {
+      const response = await fetch("/api/booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          igname: form.igname.trim(),
+          message: form.message.trim(),
+        }),
       });
-    
-    /*
-    axios.get("http://34.226.122.111:3000", {
-      params: {
-        message: pass_message
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && data.ok) {
+        setStatus("success");
+        setForm(INITIAL_STATE);
+      } else {
+        if (data.errors) {
+          setFieldErrors(data.errors);
+        }
+        setApiError(data.error || "Something went wrong. Please try again or email us directly.");
+        setStatus("error");
       }
-    }).then(() => {
-      //success
-      console.log("success");
-      setShow(true);
-      Showmessage();
-      clearState();
-    })
-    .catch((e) => {
-      console.log("failure");
-      console.log(e);
-    });
-    */
+    } catch (err) {
+      console.error("Booking request failed:", err);
+      setApiError("Network error — your request could not be sent. Please try again or email us directly.");
+      setStatus("error");
+    }
   };
 
   return (
@@ -92,74 +83,100 @@ export const Contact = (props) => {
           <div className="col-md-8">
             <div className="row">
               <div className="section-title">
-                <h2>Bookings & Information</h2>
-                <p>
-                  For all Booking Inquiries Please fill out the form below. 
-                </p>  
+                <h2>Bookings &amp; Information</h2>
+                <p>For all Booking Inquiries Please fill out the form below.</p>
               </div>
-              <form name="sentMessage" validate onSubmit={handleSubmit}>
-              <div className="form-group">
-                  <textarea
-                    name="message"
-                    id="message"
-                    className="form-control"
-                    rows="4"
-                    placeholder="Message"
-                    required
-                    onChange={handleChange}
-                  ></textarea>
-                  <p className="help-block text-danger"></p>
+
+              {status === "success" && (
+                <div className="alert alert-success text-center" role="status">
+                  <h4>Thank You!</h4>
+                  <p>Your booking request has been sent. We&rsquo;ll be in touch soon.</p>
                 </div>
-                <div className="row">
-                  <div className="col-md-4">
-                    <div className="form-group">
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        className="form-control"
-                        placeholder="Name"
-                        required
-                        onChange={handleChange}
-                      />
-                      <p className="help-block text-danger"></p>
-                    </div>
-                  </div>
-                  <div className="col-md-4">
-                    <div className="form-group">
-                      <input
-                        type="text"
-                        id="igname"
-                        name="igname"
-                        className="form-control"
-                        placeholder="Instagram Username"
-                        required
-                        onChange={handleChange}
-                      />
-                      <p className="help-block text-danger"></p>
-                    </div>
-                  </div>
-                  <div className="col-md-4">
-                    <div className="form-group">
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        className="form-control"
-                        placeholder="Email"
-                        required
-                        onChange={handleChange}
-                      />
-                      <p className="help-block text-danger"></p>
-                    </div>
-                  </div>
+              )}
+
+              {status === "error" && apiError && (
+                <div className="alert alert-danger" role="alert">
+                  {apiError}
                 </div>
-                <div id="success"></div>
-                <Button type="submit" className="btn btn-custom btn-lg" onSubmit={handleChange}>
-                  Submit
-                </Button>
-              </form>
-              <Showmessage />
+              )}
+
+              {status !== "success" && (
+                <form name="sentMessage" validate onSubmit={handleSubmit} noValidate>
+                  <div className="form-group">
+                    <textarea
+                      name="message"
+                      id="message"
+                      className={`form-control ${fieldErrors.message ? "is-invalid" : ""}`}
+                      rows="4"
+                      placeholder="Event details (date, location, type of event)"
+                      required
+                      value={form.message}
+                      onChange={handleChange}
+                      disabled={status === "sending"}
+                    ></textarea>
+                    {fieldErrors.message && <div className="invalid-feedback">{fieldErrors.message}</div>}
+                  </div>
+                  <div className="row">
+                    <div className="col-md-4">
+                      <div className="form-group">
+                        <input
+                          type="text"
+                          id="name"
+                          name="name"
+                          className={`form-control ${fieldErrors.name ? "is-invalid" : ""}`}
+                          placeholder="Name"
+                          required
+                          value={form.name}
+                          onChange={handleChange}
+                          disabled={status === "sending"}
+                        />
+                        {fieldErrors.name && <div className="invalid-feedback">{fieldErrors.name}</div>}
+                      </div>
+                    </div>
+                    <div className="col-md-4">
+                      <div className="form-group">
+                        <input
+                          type="text"
+                          id="igname"
+                          name="igname"
+                          className={`form-control ${fieldErrors.igname ? "is-invalid" : ""}`}
+                          placeholder="Instagram Username"
+                          required
+                          value={form.igname}
+                          onChange={handleChange}
+                          disabled={status === "sending"}
+                        />
+                        {fieldErrors.igname && <div className="invalid-feedback">{fieldErrors.igname}</div>}
+                      </div>
+                    </div>
+                    <div className="col-md-4">
+                      <div className="form-group">
+                        <input
+                          type="email"
+                          id="email"
+                          name="email"
+                          className={`form-control ${fieldErrors.email ? "is-invalid" : ""}`}
+                          placeholder="Email"
+                          required
+                          value={form.email}
+                          onChange={handleChange}
+                          disabled={status === "sending"}
+                        />
+                        {fieldErrors.email && <div className="invalid-feedback">{fieldErrors.email}</div>}
+                      </div>
+                    </div>
+                  </div>
+                  <Button type="submit" className="btn btn-custom btn-lg" disabled={status === "sending"}>
+                    {status === "sending" && (
+                      <>
+                        <Spinner as="span" animation="border" size="sm" className="me-2" role="status" aria-hidden="true" />
+                        Sending&hellip;
+                      </>
+                    )}
+                    {status === "sending" ? null : "Submit"}
+                  </Button>
+                </form>
+              )}
             </div>
           </div>
           <div className="col-md-3 col-md-offset-1 contact-info">
@@ -227,33 +244,3 @@ export const Contact = (props) => {
     </div>
   );
 };
-
-/**
- *  <div className="form-group">
-                  <textarea
-                    name="message"
-                    id="message"
-                    className="form-control"
-                    rows="4"
-                    placeholder="Message"
-                    required
-                    onChange={handleChange}
-                  ></textarea>
-                  <p className="help-block text-danger"></p>
-                </div>
-
-
-                <img
-                  src="../img/NoBorders.jpeg"
-                  width="75%"
-                  top="50"
-                  letf="50"
-                  
-                  alt="No Borders Image"
-                />
-                <p>Listen To: {" "}
-                <a href="https://www.youtube.com/watch?v=nKRwD76iVR8" rel="nofollow">
-                 "No Borders" Soca Mix by Dj Avalanche
-            </a>
-                </p>
- */

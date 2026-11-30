@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+.serverless/
+
+# Build artifacts (keep source as source of truth)
+client/build/
+
+# Secrets — never commit real env files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
