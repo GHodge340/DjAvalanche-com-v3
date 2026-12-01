@@ -34,7 +34,8 @@ Telegram works regardless.
 
 ## Vercel project settings
 
-1. **Root directory:** the repo root `vercel.json` already sets `rootDirectory: "client"`.
+1. **Root directory:** set it in the Vercel dashboard → Project → **Settings → Git → Root Directory** = `client`
+   (this is a project setting, NOT a property of `vercel.json` — Vercel rejects `rootDirectory` in the JSON schema).
 2. **Build/Node.js version:** set to **Node 24** (or env var `VERCEL_NODE_VERSION=node@24`).
 3. Add the env vars above in **Production, Preview and Development**.
 
