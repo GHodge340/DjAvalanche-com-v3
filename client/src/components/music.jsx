@@ -5,7 +5,7 @@ export const Music = (props) => {
     <div id="services" className="text-center">
       <div className="container">
         <div className="section-title">
-        <img src="./img/logowht.png" width={300}></img>
+        <img src="./img/logowht.png" width={300} alt="DJ Avalanche logo" />
           <h2>Music Productions</h2>
           <p>
             Here are some of the chart topping Caribbean hit songs produced by Dj Avalanche.
@@ -18,8 +18,8 @@ export const Music = (props) => {
                 {" "}
                 {/*<i className={d.icon}></i>*/}
                 <div className="service-desc">
-                  <a href={d.link} target="_blank">
-                    <img src={d.image} width={300} />
+                  <a href={d.link} target="_blank" rel="noreferrer">
+                    <img src={d.image} width={300} alt={d.name} />
                     <h3>{d.name}</h3>
                   </a>
                   {/*<p>{d.text}</p>*/}
