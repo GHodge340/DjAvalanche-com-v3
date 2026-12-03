@@ -3,12 +3,14 @@ import React from "react";
 
 export const Gallery = (props) => {
   return (
-    <div id="portfolio" className="text-center">
+    <div id="gallery" className="text-center">
       <div className="container">
         <div className="section-title">
+          <span className="kicker">In Action</span>
           <h2>Gallery</h2>
           <p>
-            Check out some pics of Dj Avalanche in action! Don't forget to follow Dj Avalanche on Instagram at @theDjAvalanche
+            Catch the energy — from Carnival to the club floor. Follow the
+            run-up on Instagram @thedjavalanche.
           </p>
         </div>
         <div className="row">

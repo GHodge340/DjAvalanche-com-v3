@@ -1,9 +1,14 @@
 import React from "react";
 
+const LINKS = [
+  { href: "#mixes", label: "Mixes" },
+  { href: "#productions", label: "Productions" },
+  { href: "#gallery", label: "Gallery" },
+];
 
-export const Navigationnew = (props) => {
+export const Navigationnew = () => {
   return (
-    <nav id="menu" className="navbar navbar-default navbar-fixed-top">
+    <nav className="navbar djnav">
       <div className="container">
         <div className="navbar-header">
           <button
@@ -12,43 +17,42 @@ export const Navigationnew = (props) => {
             data-toggle="collapse"
             data-target="#bs-example-navbar-collapse-1"
           >
-            {" "}
-            <span className="sr-only">Toggle navigation</span>{" "}
-            <span className="icon-bar"></span>{" "}
-            <span className="icon-bar"></span>{" "}
-            <span className="icon-bar"></span>{" "}
+            <span className="sr-only">Toggle navigation</span>
+            <span className="icon-bar"></span>
+            <span className="icon-bar"></span>
+            <span className="icon-bar"></span>
           </button>
-          <a href="#header">
-          <img src="../logo22.png" alt="Dj Avalanche Logo" width={150}></img>
+          <a href="#header" className="page-scroll nav-brand">
+            <span className="nav-brand-word">
+              DJ&nbsp;<b>AVALANCHE</b>
+            </span>
+            <span className="nav-tricolor" aria-hidden="true"></span>
           </a>
-          {/*<a className="navbar-brand page-scroll" href="#page-top">
-            Dj Avalanche
-            </a>{" "}*/}
         </div>
 
         <div
           className="collapse navbar-collapse"
           id="bs-example-navbar-collapse-1"
         >
-          <ul className="nav navbar-nav navbar-right">
-            <li>
+          <ul className="nav navbar-nav navbar-right nav-links">
+            <li className="hidden-sm hidden-xs hidden-md">
               <a href="#about" className="page-scroll">
-                Biography
+                About
               </a>
             </li>
-            <li>
-              <a href="#services" className="page-scroll">
-                Music
-              </a>
-            </li>
-            <li>
-              <a href="#portfolio" className="page-scroll">
-                Gallery
-              </a>
-            </li>
-            <li>
-              <a href="#contact" className="page-scroll">
-                Booking
+            {LINKS.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="page-scroll">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            <li className="nav-cta">
+              <a
+                href="#contact"
+                className="page-scroll btn-nav-cta"
+              >
+                <i className="fa fa-calendar-check-o"></i> Book Now
               </a>
             </li>
           </ul>
@@ -57,11 +61,3 @@ export const Navigationnew = (props) => {
     </nav>
   );
 };
-
-/**
- * <li>
-              <a href="#team" className="page-scroll">
-                Booking
-              </a>
-            </li>
- */

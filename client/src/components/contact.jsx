@@ -231,16 +231,6 @@ export const Contact = (props) => {
           </div>
         </div>
       </div>
-      <div id="footer">
-        <div className="container text-center">
-          <p>
-            &copy; 2023 DJ Avalanche  Design by{" "}
-            <a href="http://devbygreg.com" rel="nofollow">
-              devbygreg.com
-            </a>
-          </p>
-        </div>
-      </div>
     </div>
   );
 };
