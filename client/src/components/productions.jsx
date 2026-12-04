@@ -1,32 +1,14 @@
 import React from "react";
 
-const ytThumb = (url) => {
-  const m = /v=([\w-]{6,})/.exec(url || "");
-  return m ? "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" : "";
-};
-
 export const Productions = (props) => {
   const music = props && props.music ? props.music : [];
-  const latestVideo = props && props.latestVideo ? props.latestVideo : "";
 
-  // His biggest song floats to the featured slot.
-  const topSingle = music
-    .filter((m) => /hard fete/i.test(m.name))[0];
+  // The three headline singles get featured streaming slots.
+  const topSingle = music.find((m) => /hard fete/i.test(m.name));
+  const aList = music.find((m) => /a[ -]list/i.test(m.name));
+  const oz = music.find((m) => /16[ .]?oz/i.test(m.name));
 
-  const videos = [
-    {
-      name: "Pumpa — A List (Official Music Video)",
-      link: "https://www.youtube.com/watch?v=5Ls0ETjMXfc",
-      flag: "Video",
-    },
-  ];
-  if (latestVideo) {
-    videos.push({
-      name: "16 Oz — Official Music Video",
-      link: latestVideo,
-      flag: "Latest Video",
-    });
-  }
+  const featured = [topSingle, aList, oz].filter(Boolean);
 
   return (
     <div id="productions" className="text-left">
@@ -41,43 +23,21 @@ export const Productions = (props) => {
         </div>
 
         <div className="prod-featured">
-          {topSingle && (
+          {featured.map((m) => (
             <a
-              key={topSingle.name}
+              key={m.name}
               className="prod-featured-card"
-              href={topSingle.link}
+              href={m.link}
               target="_blank"
               rel="noreferrer"
             >
-              <span className="prod-flag">Number One</span>
-              <img src={topSingle.image} alt={topSingle.name} loading="lazy" />
-              <span className="prod-featured-name">{topSingle.name}</span>
+              {topSingle && m === topSingle ? (
+                <span className="prod-flag">Number One</span>
+              ) : null}
+              <img src={m.image} alt={m.name} loading="lazy" />
+              <span className="prod-featured-name">{m.name}</span>
               <span className="prod-featured-cta">
                 <i className="fa fa-music"></i> Stream
-              </span>
-            </a>
-          )}
-
-          {videos.map((v) => (
-            <a
-              key={v.link}
-              className="prod-featured-card prod-video-card"
-              href={v.link}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span className="prod-flag">{v.flag}</span>
-              <span
-                className="prod-video-thumb"
-                style={{ backgroundImage: "url(" + ytThumb(v.link) + ")" }}
-              ></span>
-              <span className="prod-video-scrim"></span>
-              <span className="prod-video-play">
-                <i className="fa fa-play"></i>
-              </span>
-              <span className="prod-featured-name">{v.name}</span>
-              <span className="prod-featured-cta">
-                <i className="fa fa-youtube-play"></i> Watch
               </span>
             </a>
           ))}
@@ -85,13 +45,15 @@ export const Productions = (props) => {
 
         <div className="prod-toolbar">
           <span className="prod-count">{music.length} Productions</span>
-          <span className="prod-note">Tap any track to stream on Apple Music &rarr;</span>
+          <span className="prod-note">
+            Tap any track to stream on Apple Music &rarr;
+          </span>
         </div>
 
         <div className="prod-grid">
           {music.map((m, i) => (
             <a
-              key={`${m.name}-${i}`}
+              key={m.name + "-" + i}
               className="prod-card"
               href={m.link}
               target="_blank"

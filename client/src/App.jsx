@@ -26,7 +26,6 @@ const App = () => {
         Music: JsonData.Music,
         Contact: JsonData.Contact,
         Features: JsonData.Features,
-        latestVideo: JsonData.latestVideo,
       }
     );
     setLoaded(true);
@@ -38,10 +37,7 @@ const App = () => {
       <Header />
       <About data={Data ? Data.About : null} />
       <Mixes />
-      <Productions
-        music={Data ? Data.Music : null}
-        latestVideo={Data ? Data.latestVideo : ""}
-      />
+      <Productions music={Data ? Data.Music : null} />
       <Gallery data={Data ? Data.Gallery : null} />
       <Contact data={Data ? Data.Contact : null} />
       <footer id="footer">

@@ -50,11 +50,6 @@ export const Header = () => {
           alt="DJ Avalanche logo"
         />
         <p className="hero-kicker">Virgin Islands &bull; Caribbean &bull; Worldwide</p>
-        <p className="hero-sub">
-          The Caribbean&rsquo;s Baddest DJ — soca, dancehall, bouyon and open
-          format that moves any crowd.
-        </p>
-
         <div className="hero-ctas">
           <a className="btn-pill btn-pill-yellow" href="#contact">
             <i className="fa fa-calendar-check-o"></i> Book a Show
