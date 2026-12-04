@@ -86,8 +86,16 @@ export const Mixes = () => {
           {visible.map((m, i) => (
             <div className="mix-card" key={`${m.title}-${i}`}>
               <div className="mix-card-top">
+                {m.image ? (
+                  <img
+                    className="mix-thumb"
+                    src={m.image}
+                    alt=""
+                    loading="lazy"
+                  />
+                ) : null}
                 <span className="mix-year">{m.year}</span>
-                <span className={"badge-" + m.source}>
+                <span className={"badge-" + m.source + " mix-badge-right"}>
                   {m.source === "soundcloud" ? "SoundCloud" : "YouTube"}
                 </span>
               </div>

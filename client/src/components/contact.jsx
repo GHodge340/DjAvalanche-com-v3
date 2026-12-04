@@ -205,6 +205,19 @@ export const Contact = (props) => {
                 {props.data ? props.data.email : "loading"}
               </p>
             </div>
+            <div className="contact-item media-kit">
+              <h3>Media Kit</h3>
+              <p>
+                Full press kit for media, promo and booking requests.
+              </p>
+              <a
+                className="btn-pill btn-pill-yellow"
+                href="/media/DJ_Avalanche_Press_Kit_2026.zip"
+                download
+              >
+                <i className="fa fa-download"></i> Download Press Kit
+              </a>
+            </div>
           </div>
           <div className="col-md-12">
             <div className="row">

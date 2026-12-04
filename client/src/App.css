@@ -661,7 +661,7 @@ section, #about, #mixes, #productions, #gallery, #contact {
 .mix-card-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 14px;
 }
 .mix-year {
@@ -673,6 +673,18 @@ section, #about, #mixes, #productions, #gallery, #contact {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+.mix-thumb {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: #101a2e;
+}
+.mix-badge-right {
+  margin-left: auto;
 }
 .badge-soundcloud, .badge-youtube {
   font-size: 0.62rem;
@@ -806,11 +818,24 @@ section, #about, #mixes, #productions, #gallery, #contact {
   justify-content: flex-end;
   background: linear-gradient(150deg, #0d1a33 0%, var(--panel-2) 100%);
 }
+.prod-video-thumb {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.92;
+}
+.prod-video-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 11, 18, 0.05) 0%, rgba(7, 11, 18, 0.82) 100%);
+}
 .prod-video-play {
   position: absolute;
   top: 34%;
   left: 50%;
   transform: translate(-50%, -50%);
+  z-index: 3;
   width: 74px;
   height: 74px;
   border-radius: 50%;
@@ -993,6 +1018,10 @@ section, #about, #mixes, #productions, #gallery, #contact {
 }
 .contact-info .contact-item {
   margin-bottom: 22px;
+}
+.contact-info .media-kit .btn-pill {
+  display: inline-flex;
+  margin-top: 2px;
 }
 .contact-info h3 {
   font-size: 1.05rem;

@@ -21,14 +21,12 @@ export const About = (props) => {
           <div className="about-text">
             <span className="kicker">The Man Behind The Decks</span>
             <h2>
-              Island Bred.
-              <br />
-              World Ready.
+              The Caribbean&rsquo;s Baddest
             </h2>
             <p>{d ? d.paragraph : "loading..."}</p>
 
             <div className="about-awards-head">
-              <h3>Recognition &amp; Runs</h3>
+              <h3>Achievments</h3>
               <span className="tricolor-bar"></span>
             </div>
 
