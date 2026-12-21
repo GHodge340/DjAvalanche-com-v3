@@ -25,7 +25,9 @@ export function BookingFlow({ user, active, data, onAuthed, sessionBusy, setSess
     } catch (ex) { setErr(ex.message); setRows([]); }
   };
 
-  useEffect(() => { loadRows(q.slice(0, 60)); /* eslint-disable-next-line */ }, []);
+  // initial load only — subsequent searches are triggered by the button/Enter
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { loadRows(q.slice(0, 60)); }, []);
 
   // group rows by month (yyyy-mm) preserving order
   const months = useMemo(() => {
@@ -155,7 +157,7 @@ export function BookingFlow({ user, active, data, onAuthed, sessionBusy, setSess
             <strong>{fmtDate(selected.event_date)}</strong> — {selected.location}
             {" "}· booked by <strong>{selected.manager}</strong>
             {selected.event_name ? ` — ${selected.event_name}` : ""}
-            <div><a href="#" className="p-clear" onClick={(e) => { e.preventDefault(); setSelected(null); }}>Choose a different date</a></div>
+            <div><button type="button" className="p-clear" onClick={() => setSelected(null)}>Choose a different date</button></div>
           </p>
 
           <div className="p-form p-form-2col">
