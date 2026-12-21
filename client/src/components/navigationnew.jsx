@@ -37,7 +37,7 @@ export const Navigationnew = () => {
           <ul className="nav navbar-nav navbar-right nav-links">
             <li className="hidden-sm hidden-xs hidden-md">
               <a href="#about" className="page-scroll">
-                About
+                Bio
               </a>
             </li>
             {LINKS.map((l) => (
@@ -47,6 +47,16 @@ export const Navigationnew = () => {
                 </a>
               </li>
             ))}
+            <li>
+              <a href="#highlights" className="page-scroll">
+                Highlights
+              </a>
+            </li>
+            <li>
+              <a href="#/portal/staff" className="no-smooth nav-admin">
+                Admin
+              </a>
+            </li>
             <li className="nav-cta">
               <a href="#/portal" className="btn-nav-cta no-smooth">
                 <i className="fa fa-calendar-check-o"></i> Book a Date

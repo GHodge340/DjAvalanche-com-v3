@@ -58,13 +58,13 @@ img { max-width: 100%; }
   padding: 0 24px;
 }
 
-/* tricolor detail (blue / yellow / orange — VI flag homage) */
+/* tricolor detail (blue / yellow / white) */
 .tricolor-bar {
   display: inline-block;
   width: 96px;
   height: 5px;
   border-radius: 3px;
-  background: linear-gradient(90deg, var(--blue), var(--yellow) 55%, var(--orange));
+  background: linear-gradient(90deg, var(--blue), var(--yellow) 55%, var(--white));
 }
 
 /* ---------- section shell ---------- */
@@ -235,7 +235,7 @@ section, #about, #mixes, #productions, #gallery, #contact {
   width: 54px;
   height: 3px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--blue), var(--yellow) 60%, var(--orange));
+  background: linear-gradient(90deg, var(--blue), var(--yellow) 55%, var(--white));
 }
 .djnav ul.navbar-nav {
   float: right;
@@ -258,6 +258,15 @@ section, #about, #mixes, #productions, #gallery, #contact {
   background: rgba(255, 255, 255, 0.06);
 }
 .djnav .nav-cta { margin-left: 8px; }
+.nav-admin {
+  color: rgba(243, 247, 253, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.nav-admin:hover {
+  color: var(--white) !important;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.3);
+}
 .btn-nav-cta {
   display: inline-flex;
   align-items: center;
@@ -1109,7 +1118,7 @@ section, #about, #mixes, #productions, #gallery, #contact {
   width: 64px;
   height: 4px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--blue), var(--yellow) 55%, var(--orange));
+  background: linear-gradient(90deg, var(--blue), var(--yellow) 55%, var(--white));
 }
 .footer-copy {
   color: var(--muted);
