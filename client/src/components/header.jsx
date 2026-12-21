@@ -19,12 +19,24 @@ const GENRES = [
 
 export const Header = () => {
   const [isMobile, setIsMobile] = useState(false);
+  // Hero background alternates between the live video and the still photo,
+  // crossfaded every few seconds (respects reduced-motion).
+  const [showImg, setShowImg] = useState(false);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth <= 768);
     window.addEventListener("resize", handleResize);
     handleResize();
     return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  useEffect(() => {
+    const reduce =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const id = setInterval(() => setShowImg((v) => !v), 8000);
+    return () => clearInterval(id);
   }, []);
 
   return (
@@ -41,6 +53,13 @@ export const Header = () => {
         poster="../img/pic1.jpg"
       ></video>
 
+      <div
+        className={"hero-alt" + (showImg ? " hero-alt-on" : "")}
+        aria-hidden="true"
+      >
+        <img src="../img/bg2.jpeg" alt="" loading="lazy" />
+      </div>
+
       <div className="hero-scrim"></div>
 
       <div className="hero-content">
@@ -51,7 +70,7 @@ export const Header = () => {
         />
         <p className="hero-kicker">Virgin Islands &bull; Caribbean &bull; Worldwide</p>
         <div className="hero-ctas">
-          <a className="btn-pill btn-pill-yellow" href="#contact">
+          <a className="btn-pill btn-pill-yellow no-smooth" href="#/portal">
             <i className="fa fa-calendar-check-o"></i> Book a Show
           </a>
           <a className="btn-pill btn-pill-ghost" href="#mixes">

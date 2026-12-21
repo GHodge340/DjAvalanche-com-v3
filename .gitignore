@@ -16,3 +16,6 @@ client/build/
 # OS
 .DS_Store
 Thumbs.db
+
+# Portal runtime data (local sqlite DB, generated schedule snapshot) — never commit
+server/data/

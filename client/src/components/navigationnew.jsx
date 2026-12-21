@@ -48,11 +48,8 @@ export const Navigationnew = () => {
               </li>
             ))}
             <li className="nav-cta">
-              <a
-                href="#contact"
-                className="page-scroll btn-nav-cta"
-              >
-                <i className="fa fa-calendar-check-o"></i> Book Now
+              <a href="#/portal" className="btn-nav-cta no-smooth">
+                <i className="fa fa-calendar-check-o"></i> Book a Date
               </a>
             </li>
           </ul>
