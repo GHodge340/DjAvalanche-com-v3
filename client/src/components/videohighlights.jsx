@@ -6,18 +6,18 @@ import React, { useEffect, useRef, useState } from "react";
   Poster + 90s web-optimized MP4s (see /tmp/compress_videos.sh).
 */
 const CLIPS = [
-  { slug: "stb-2025", title: "STB 2025" },
-  { slug: "midnight-mas", title: "Midnight Mas" },
-  { slug: "with-one", title: "With One" },
-  { slug: "soka-2026", title: "Soka Element 2026" },
-  { slug: "endless-recap", title: "Endless" },
-  { slug: "ultimate-legacy", title: "Ultimate Legacy" },
-  { slug: "stuck-in-90s", title: "Stuck in the 90s" },
-  { slug: "at-radio", title: "At the Radio" },
-  { slug: "uber-2025", title: "UberSoca 2025" },
-  { slug: "soka-element", title: "Soka Element" },
-  { slug: "ava-recap", title: "Recap" },
-  { slug: "orlando-stcroix", title: "Orlando → St. Croix" },
+  { slug: "melkweg", title: "Amsterdam, Netherlands" },
+  { slug: "caribmask", title: "Raleigh, NC" },
+  { slug: "culture-fest", title: "Washington, DC" },
+  { slug: "soka-2026", title: "Virgin Islands" },
+  { slug: "karukera", title: "Paris, France" },
+  { slug: "dom-for-va", title: "Dominica" },
+  { slug: "orlando-stcx", title: "Orlando, FL" },
+  { slug: "saint-kitts", title: "St. Kitts" },
+  { slug: "white-party", title: "Anguilla" },
+  { slug: "seattle", title: "Seattle, WA" },
+  { slug: "ubersoca", title: "Cancun, Mexico" },
+  { slug: "hcf-camo", title: "Houston, TX" },
 ];
 
 export const VideoHighlights = () => {
@@ -44,10 +44,10 @@ export const VideoHighlights = () => {
       <div className="container">
         <div className="section-head">
           <span className="section-kicker">Highlights</span>
-          <h2>Recaps, from the floor</h2>
+          <h2>From the Caribbean to the world</h2>
           <p className="section-sub">
-            The last two years, in vertical — tap any clip to play. No ad accounts,
-            no waiting rooms: it's right here on the site.
+            Here are some clips of DJ Avalanche rocking crowds all over the globe!
+            Tap any clip to play!
           </p>
         </div>
 
